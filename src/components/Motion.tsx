@@ -6,12 +6,11 @@ import { useEffect } from "react";
    scrolling and the pointer, and sets classes, attributes and CSS variables
    that the stylesheet animates. */
 
-/* Running-stitch geometry for the header. Holes sit every PITCH px starting
-   at FIRST_HOLE; the needle travels a smooth wave through them. */
+/* Weave geometry for the header. Holes sit every PITCH px starting at
+   FIRST_HOLE; the thread arcs ARC px over one gap and under the next. */
 const PITCH = 22;
 const FIRST_HOLE = 11;
-const WAVE = 6.5;
-const NEEDLE_ROOM = 58;
+const ARC = 4.5;
 
 export default function Motion() {
   useEffect(() => {
@@ -39,46 +38,54 @@ export default function Motion() {
       cleanups.push(() => observer.disconnect());
     }
 
-    /* The needle sews along the header as the page is read. Scrolling sets
-       where the needle should be; each frame it glides part of the way there,
+    /* A thread weaves along the header as the page is read. Scrolling sets
+       how far it should reach; each frame it glides part of the way there,
        so the motion stays fluid even when the scroll arrives in jumps. */
     const track = document.querySelector<HTMLElement>(".progress");
-    const sewn = track?.querySelector<SVGLineElement>(".thread-sewn");
-    const live = track?.querySelector<SVGPathElement>(".thread-live");
+    const over = track?.querySelector<SVGPathElement>(".thread-over");
+    const under = track?.querySelector<SVGPathElement>(".thread-under");
+    const clip = track?.querySelector<SVGRectElement>(".thread-clip");
+    const tip = track?.querySelector<SVGCircleElement>(".thread-tip");
+    const glow = track?.querySelector<SVGCircleElement>(".thread-glow");
+    let span = 0;
+    let mid = 0;
     let target = 0;
     let current = -1;
     let frame = 0;
 
+    /* Lay the whole weave out once; the clip then uncovers it. */
+    const layout = () => {
+      if (!track) return;
+      mid = track.clientHeight / 2;
+      const gaps = Math.max(1, Math.floor((track.clientWidth - 2 * FIRST_HOLE) / PITCH));
+      span = gaps * PITCH;
+      let above = "";
+      let below = "";
+      for (let i = 0; i < gaps; i++) {
+        const x0 = FIRST_HOLE + i * PITCH;
+        const lift = i % 2 === 0 ? -2 * ARC : 2 * ARC;
+        const arc = `M${x0} ${mid}Q${x0 + PITCH / 2} ${mid + lift} ${x0 + PITCH} ${mid}`;
+        if (i % 2 === 0) above += arc;
+        else below += arc;
+      }
+      over?.setAttribute("d", above);
+      under?.setAttribute("d", below);
+    };
+
     const draw = (progress: number) => {
       if (!track) return;
-      const mid = track.clientHeight / 2;
-      const span = Math.max(0, track.clientWidth - NEEDLE_ROOM);
       const x = FIRST_HOLE + progress * span;
-      const phase = ((x - FIRST_HOLE) / PITCH) * Math.PI;
-      /* Above the cloth across one gap, below it across the next. */
-      const y = still ? 0 : -Math.sin(phase) * WAVE;
-      /* The needle leans into its path: nose up as it climbs out of a hole,
-         nose down as it goes in. It is short enough to follow the
-         wave closely. */
-      const slope = still ? -0.12 : -WAVE * (Math.PI / PITCH) * Math.cos(phase);
-      const angle = ((Math.atan(slope) * 180) / Math.PI) * 0.8;
-      track.style.setProperty("--needle-x", `${x.toFixed(2)}px`);
-      track.style.setProperty("--needle-y", `${y.toFixed(2)}px`);
-      track.style.setProperty("--needle-tilt", `${angle.toFixed(2)}deg`);
-
-      /* Finished stitches end at the last hole the needle passed; from there
-         a live length of thread follows the needle's eye. */
-      const gap = Math.floor((x - FIRST_HOLE) / PITCH);
-      const hole = FIRST_HOLE + gap * PITCH;
-      sewn?.setAttribute("x2", hole.toFixed(2));
-      if (live) {
-        const sag = Math.min(3, (x - hole) * 0.12);
-        live.setAttribute(
-          "d",
-          `M${hole.toFixed(2)} ${mid} Q${((hole + x) / 2).toFixed(2)} ${(mid + y * 0.35 + sag).toFixed(2)} ${x.toFixed(2)} ${(mid + y).toFixed(2)}`,
-        );
-        live.style.opacity = gap % 2 === 0 ? "1" : "0.38";
+      const gap = Math.min(Math.floor((x - FIRST_HOLE) / PITCH), span / PITCH - 1);
+      const t = (x - FIRST_HOLE - gap * PITCH) / PITCH;
+      const side = gap % 2 === 0 ? -1 : 1;
+      const y = mid + side * 4 * ARC * t * (1 - t);
+      clip?.setAttribute("width", x.toFixed(2));
+      for (const dot of [tip, glow]) {
+        dot?.setAttribute("cx", x.toFixed(2));
+        dot?.setAttribute("cy", y.toFixed(2));
       }
+      /* the leading end dims while it is behind the cloth */
+      if (tip) tip.style.opacity = side < 0 ? "1" : "0.45";
     };
 
     const tick = () => {
@@ -99,12 +106,18 @@ export default function Motion() {
       if (current < 0) current = target;
       if (!frame) frame = requestAnimationFrame(tick);
     };
+    layout();
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    const onResize = () => {
+      layout();
+      onScroll();
+      draw(current);
+    };
+    window.addEventListener("resize", onResize);
     cleanups.push(() => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
       cancelAnimationFrame(frame);
     });
 

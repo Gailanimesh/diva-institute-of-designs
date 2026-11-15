@@ -53,7 +53,7 @@
 /* ---------- header: a thread sews across as the page is read ---------- */
 
 /* A row of holes runs along the header's lower edge. As the page is read, a
-   needle works along it in running stitch: over one gap, under the next. */
+   thread weaves through them: over one gap, under the next. */
 .top {
   border-bottom: 0;
   padding-bottom: 1.35rem;
@@ -76,51 +76,26 @@
   overflow: visible;
 }
 
-.thread-sewn,
-.thread-live {
+.thread-over,
+.thread-under {
   fill: none;
   stroke: var(--plum);
-  stroke-width: 2.2;
+  stroke-width: 2.4;
   stroke-linecap: round;
 }
 
-.thread-sewn {
-  stroke-dasharray: 19 25;
+/* the lengths that run behind the cloth show through faintly */
+.thread-under {
+  opacity: 0.26;
 }
 
-.thread-live {
-  transition: opacity 0.2s ease;
+.thread-tip {
+  fill: var(--plum);
 }
 
-/* Everything in this layer that falls below the cloth line is ghosted, so
-   the needle reads as passing under the fabric and coming back up. */
-.needle-layer {
-  position: absolute;
-  inset: -30px 0;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0 50%, rgb(0 0 0 / 0.3) 50% 100%);
-  mask-image: linear-gradient(to bottom, #000 0 50%, rgb(0 0 0 / 0.3) 50% 100%);
-}
-
-.needle {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 46px;
-  height: auto;
-  margin: -5px 0 0 -6.5px;
-  overflow: visible;
-  transform-origin: 6.5px 50%;
-  transform: translate(var(--needle-x, 0px), var(--needle-y, 0px)) rotate(var(--needle-tilt, -7deg));
-  filter: drop-shadow(0 1px 0.6px rgb(36 16 31 / 0.3));
-  will-change: transform;
-}
-
-.needle-tail {
-  stroke: var(--plum);
-}
-
-.needle-eye {
-  fill: var(--wall);
+.thread-glow {
+  fill: var(--plum);
+  opacity: 0.16;
 }
 
 .top nav a {
