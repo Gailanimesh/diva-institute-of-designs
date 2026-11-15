@@ -1,5 +1,7 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Gallery from "@/components/Gallery";
+import Motion from "@/components/Motion";
 import { heroPhoto, site } from "@/lib/site";
 import logo from "@/photos/logo.png";
 import abcd from "@/photos/abcd.jpg";
@@ -7,6 +9,27 @@ import classroomDesks from "@/photos/classroom-desks.jpg";
 import convocation1 from "@/photos/convocation-1.jpg";
 import convocation3 from "@/photos/convocation-3.jpg";
 import convocationGroup from "@/photos/convocation-group.jpg";
+
+function ButterflyShape() {
+  return (
+    <>
+        <g className="wing wing-left">
+          <path d="M-3 2 C -14 -26, -44 -30, -46 -10 C -48 8, -30 22, -5 12 Z" fill="currentColor" />
+          <path d="M-9 -4 C -18 -20, -36 -22, -38 -10 C -38 -2, -26 4, -10 2 Z" fill="#fff" />
+          <circle cx="-27" cy="9" r="2.2" fill="#fff" />
+          <circle cx="-18" cy="11" r="1.5" fill="#fff" />
+        </g>
+        <g className="wing wing-right">
+          <path d="M3 2 C 14 -26, 44 -30, 46 -10 C 48 8, 30 22, 5 12 Z" fill="currentColor" />
+          <path d="M9 -4 C 18 -20, 36 -22, 38 -10 C 38 -2, 26 4, 10 2 Z" fill="#fff" />
+          <circle cx="27" cy="9" r="2.2" fill="#fff" />
+          <circle cx="18" cy="11" r="1.5" fill="#fff" />
+        </g>
+        <path d="M0 -6 L0 20" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="0" cy="-13" r="4.2" fill="currentColor" />
+    </>
+  );
+}
 
 function Butterfly() {
   return (
@@ -37,21 +60,13 @@ function Butterfly() {
         strokeDasharray="0.1 10"
         mask="url(#trail-reveal)"
       />
-      <g className="butterfly" transform="translate(368 42) rotate(28)">
-        <g className="wing wing-left">
-          <path d="M-3 2 C -14 -26, -44 -30, -46 -10 C -48 8, -30 22, -5 12 Z" fill="currentColor" />
-          <path d="M-9 -4 C -18 -20, -36 -22, -38 -10 C -38 -2, -26 4, -10 2 Z" fill="#fff" />
-          <circle cx="-27" cy="9" r="2.2" fill="#fff" />
-          <circle cx="-18" cy="11" r="1.5" fill="#fff" />
+      <g transform="translate(368 42) rotate(28)">
+        <g className="butterfly">
+          <circle r="54" fill="transparent" />
+          <g className="hopper">
+            <ButterflyShape />
+          </g>
         </g>
-        <g className="wing wing-right">
-          <path d="M3 2 C 14 -26, 44 -30, 46 -10 C 48 8, 30 22, 5 12 Z" fill="currentColor" />
-          <path d="M9 -4 C 18 -20, 36 -22, 38 -10 C 38 -2, 26 4, 10 2 Z" fill="#fff" />
-          <circle cx="27" cy="9" r="2.2" fill="#fff" />
-          <circle cx="18" cy="11" r="1.5" fill="#fff" />
-        </g>
-        <path d="M0 -6 L0 20" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="0" cy="-13" r="4.2" fill="currentColor" />
       </g>
     </svg>
   );
@@ -83,12 +98,24 @@ export default function Home() {
         <a className="btn btn-small" href={site.whatsapp.link}>
           WhatsApp us
         </a>
+        <div className="progress" aria-hidden="true">
+          <span className="progress-thread" />
+          <svg className="progress-fly" viewBox="-50 -34 100 62" focusable="false">
+            <ButterflyShape />
+          </svg>
+        </div>
       </header>
 
       <main id="top">
         <section className="hero">
           <div className="hero-copy">
-            <h1>Learn to stitch, design and draw in Kodakara.</h1>
+            <h1 className="words">
+              {"Learn to stitch, design and draw in Kodakara.".split(" ").map((word, i) => (
+                <Fragment key={i}>
+                  <span style={{ "--i": i } as React.CSSProperties}>{word}</span>{" "}
+                </Fragment>
+              ))}
+            </h1>
             <p className="lede">
               DIVA is an institute on Vellikulangara Road where women of
               every age learn stitching, designing, embroidery, drawing and
@@ -104,7 +131,7 @@ export default function Home() {
             </div>
           </div>
           <figure className="hero-photo">
-            <div className="swatch">
+            <div className="swatch" data-reveal="wipe">
               <Image
                 src={heroPhoto}
                 alt="Students at their desks in the DIVA classroom, beside a green wall with the DIVA sign and a hand-painted vine"
@@ -120,7 +147,7 @@ export default function Home() {
 
         <section className="courses" id="courses">
           <div className="wrap">
-            <h2>What you can learn here</h2>
+            <h2 data-reveal="rise">What you can learn here</h2>
             <p className="section-lede">
               Two main programmes, and room for embroidery and craft alongside.
               Ask us when the next batch starts.
@@ -134,7 +161,7 @@ export default function Home() {
                   clothes and never had the chance to start. You work from the
                   notebook to the machine, with a teacher beside you.
                 </p>
-                <dl className="facts">
+                <dl className="facts" data-reveal="rows">
                   <div>
                     <dt>Crash courses</dt>
                     <dd>Short, focused batches for when you have a few free weeks.</dd>
@@ -149,7 +176,7 @@ export default function Home() {
                   </div>
                 </dl>
               </div>
-              <div className="course-photo">
+              <div className="course-photo" data-reveal="wipe">
                 <Image
                   src={classroomDesks}
                   alt="Students drafting in notebooks during a stitching class"
@@ -160,7 +187,7 @@ export default function Home() {
             </article>
 
             <article className="course course-draw">
-              <div className="course-photo abcd">
+              <div className="course-photo abcd" data-reveal="drop">
                 <Image
                   src={abcd}
                   alt="abcd, anybody can draw: the drawing programme logo"
@@ -178,7 +205,7 @@ export default function Home() {
                   give it time and practice, drawing becomes easy, and a good
                   way to unwind.
                 </p>
-                <ul className="taught">
+                <ul className="taught" data-reveal="pop">
                   <li>Pencil drawing</li>
                   <li>Painting</li>
                   <li>Clay modelling</li>
@@ -194,8 +221,8 @@ export default function Home() {
         </section>
 
         <section className="ways">
-          <div className="wrap ways-grid">
-            <h2>All classes are in person</h2>
+          <div className="wrap ways-grid" data-reveal="line">
+            <h2 data-reveal="rise">All classes are in person</h2>
             <div>
               <h3>In the classroom</h3>
               <p>
@@ -218,7 +245,7 @@ export default function Home() {
         <section className="certificate" id="certificate">
           <div className="wrap certificate-grid">
             <div className="certificate-text">
-              <h2>You finish in a cap and gown.</h2>
+              <h2 data-reveal="rise">You finish in a cap and gown.</h2>
               <p>
                 A graduating batch is sent off with a convocation at the institute. You wear
                 the gown, your name is called, and you take your certificate
@@ -228,7 +255,7 @@ export default function Home() {
                 Ask about the next batch
               </a>
             </div>
-            <div className="certificate-photos">
+            <div className="certificate-photos" data-reveal="tiles">
               <Image
                 className="tall"
                 src={convocation1}
@@ -256,7 +283,7 @@ export default function Home() {
 
         <section className="gallery" id="gallery">
           <div className="wrap">
-            <h2>Life at DIVA</h2>
+            <h2 data-reveal="rise">Life at DIVA</h2>
             <p className="section-lede">
               Classes, convocations, Vishu, Christmas. Photos from our Facebook
               page.
@@ -268,14 +295,14 @@ export default function Home() {
         <section className="visit" id="visit">
           <div className="wrap visit-grid">
             <div className="visit-text">
-              <h2>Visit or call us</h2>
+              <h2 data-reveal="rise">Visit or call us</h2>
               <address>
                 {site.address.map((line) => (
                   <span key={line}>{line}</span>
                 ))}
               </address>
 
-              <dl className="contact">
+              <dl className="contact" data-reveal="rows">
                 <div>
                   <dt>Phone</dt>
                   <dd>
@@ -315,7 +342,7 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <div className="map">
+            <div className="map" data-reveal="wipe">
               <iframe
                 title="Map of the Family Health Centre in Kodakara. The institute is on the opposite side of the road."
                 src={site.mapEmbed}
@@ -340,6 +367,8 @@ export default function Home() {
           <p>© {new Date().getFullYear()} DIVA Institute of Designs</p>
         </div>
       </footer>
+
+      <Motion />
 
       <div className="dock" role="navigation" aria-label="Contact shortcuts">
         <a href={`tel:${mainPhone.tel}`}>Call</a>

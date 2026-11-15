@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { albums, photos, type Album } from "@/lib/site";
 
 type Filter = Album | "All";
@@ -47,8 +48,16 @@ export default function Gallery() {
             className="filter"
             aria-pressed={filter === name}
             onClick={() => {
-              setFilter(name);
-              setOpen(null);
+              const apply = () => {
+                setFilter(name);
+                setOpen(null);
+              };
+              const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              if (!still && "startViewTransition" in document) {
+                document.startViewTransition(() => flushSync(apply));
+              } else {
+                apply();
+              }
             }}
           >
             {name}
@@ -58,7 +67,10 @@ export default function Gallery() {
 
       <ul className="grid">
         {shown.map((photo, i) => (
-          <li key={photo.src.src}>
+          <li
+            key={photo.src.src}
+            style={{ viewTransitionName: `photo-${photos.indexOf(photo)}` }}
+          >
             <button
               type="button"
               className="tile"
