@@ -1,0 +1,53 @@
+import type { Metadata, Viewport } from "next";
+import { Bodoni_Moda, Anek_Latin, Anek_Malayalam } from "next/font/google";
+import "./globals.css";
+
+const display = Bodoni_Moda({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const body = Anek_Latin({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const malayalam = Anek_Malayalam({
+  subsets: ["malayalam"],
+  variable: "--font-ml",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "DIVA Institute of Designs, Kodakara | Stitching, designing and drawing classes",
+  description:
+    "Stitching, fashion designing, embroidery, drawing and craft classes in Kodakara, Thrissur. Crash courses and regular batches, in person and online.",
+  openGraph: {
+    title: "DIVA Institute of Designs, Kodakara",
+    description:
+      "Stitching, designing, embroidery, drawing and craft classes in Kodakara, Thrissur.",
+    type: "website",
+    locale: "en_IN",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f8ddd8",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html
+      lang="en"
+      className={`${display.variable} ${body.variable} ${malayalam.variable}`}
+    >
+      <body>{children}</body>
+    </html>
+  );
+}
