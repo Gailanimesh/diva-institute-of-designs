@@ -19,8 +19,6 @@ import vishu from "@/photos/vishu.jpg";
 import vishuSelfie from "@/photos/vishu-selfie.jpg";
 import gift from "@/photos/gift.jpg";
 import selfieGroup from "@/photos/selfie-group.jpg";
-import award from "@/photos/award.jpg";
-import awardStage from "@/photos/award-stage.jpg";
 
 /* Contact details. Change them here and the whole site follows. */
 export const site = {
@@ -115,12 +113,6 @@ export const photos: Photo[] = [
     album: "Celebrations",
   },
   {
-    src: award,
-    alt: "Receiving a trophy and certificate on stage at an award ceremony",
-    caption: "An award received on stage",
-    album: "The institute",
-  },
-  {
     src: studentsGroup,
     alt: "Students and teachers gathered for a group photo in the classroom",
     caption: "One batch, one photo",
@@ -179,12 +171,6 @@ export const photos: Photo[] = [
     alt: "Three women in graduation gowns standing together",
     caption: "Convocation, March 2026",
     album: "Convocation",
-  },
-  {
-    src: awardStage,
-    alt: "On stage at an award ceremony",
-    caption: "On stage at the award ceremony",
-    album: "The institute",
   },
 ];
 
