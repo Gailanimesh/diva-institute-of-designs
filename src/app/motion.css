@@ -86,7 +86,7 @@
 
 .thread-over,
 .thread-under {
-  stroke: url(#zari);
+  stroke: url(#silk);
   stroke-width: 2.6;
 }
 
@@ -102,7 +102,7 @@
   filter: blur(0.6px);
 }
 
-/* a glint of light runs along the gold now and then */
+/* a glint of light runs along the silk now and then */
 .thread-shine {
   stroke: #fffdf2;
   stroke-width: 1.1;
@@ -119,14 +119,14 @@
 }
 
 .thread-tip {
-  fill: url(#zari-bead);
-  stroke: #7a5210;
+  fill: url(#silk-bead);
+  stroke: #17482a;
   stroke-width: 0.4;
   transition: opacity 0.2s ease;
 }
 
 .thread-glow {
-  fill: #e2b548;
+  fill: #3f9a50;
   opacity: 0.28;
   transform-box: fill-box;
   transform-origin: center;
