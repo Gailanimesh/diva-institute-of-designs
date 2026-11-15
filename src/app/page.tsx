@@ -100,40 +100,27 @@ export default function Home() {
         </a>
         <div className="progress" aria-hidden="true">
           <svg className="progress-thread" focusable="false">
-            <line x1="12.5" y1="50%" x2="100%" y2="50%" />
+            <line className="thread-sewn" x1="12.5" y1="50%" x2="12.5" y2="50%" />
+            <path className="thread-live" d="" />
           </svg>
-          <svg className="needle" viewBox="0 0 64 14" focusable="false">
+          <svg className="needle" viewBox="0 0 80 10" focusable="false">
             <defs>
               <linearGradient id="needle-steel" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#ffffff" />
-                <stop offset="0.45" stopColor="#c9c9d3" />
-                <stop offset="1" stopColor="#6f6f7d" />
+                <stop offset="0.5" stopColor="#c4c4cf" />
+                <stop offset="1" stopColor="#7b7b89" />
               </linearGradient>
             </defs>
-            {/* thread running from the last stitch up through the eye */}
             <path
-              className="needle-tail"
-              d="M-7 7 C -3 7, 2 5.2, 9.5 7"
-              fill="none"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-            />
-            <path
-              d="M2 7 C 2 4.7, 5 4.1, 9 4.2 L 50 5.7 L 63.5 7 L 50 8.3 L 9 9.8 C 5 9.9, 2 9.3, 2 7 Z"
+              d="M1.5 5 C 1.5 3.9, 3.5 3.7, 7 3.7 C 11 3.7, 13 4.1, 16 4.15 L 62 4.5 L 79 5 L 62 5.5 L 16 5.85 C 13 5.9, 11 6.3, 7 6.3 C 3.5 6.3, 1.5 6.1, 1.5 5 Z"
               fill="url(#needle-steel)"
-              stroke="#4c4c59"
-              strokeWidth="0.5"
+              stroke="#565663"
+              strokeWidth="0.3"
               strokeLinejoin="round"
             />
-            <path d="M8 5 L 50 6.3" stroke="#fff" strokeWidth="0.7" strokeLinecap="round" opacity="0.9" />
-            <ellipse className="needle-eye" cx="9.5" cy="7" rx="4" ry="1.25" stroke="#4c4c59" strokeWidth="0.5" />
-            <path
-              className="needle-tail"
-              d="M7.4 7 L 11.4 7"
-              fill="none"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
+            <path d="M6 4.15 L 62 4.72" stroke="#fff" strokeWidth="0.32" strokeLinecap="round" />
+            <ellipse className="needle-eye" cx="7" cy="5" rx="3.3" ry="0.55" />
+            <path className="needle-tail" d="M5.4 5 L 8.6 5" fill="none" strokeWidth="1" strokeLinecap="round" />
           </svg>
         </div>
       </header>

@@ -74,14 +74,22 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  clip-path: inset(-4px calc(100% - var(--needle-x, 0px)) -4px 0);
 }
 
-.progress-thread line {
+.thread-sewn,
+.thread-live {
+  fill: none;
   stroke: var(--plum);
-  stroke-width: 3;
+  stroke-width: 2.2;
   stroke-linecap: round;
+}
+
+.thread-sewn {
   stroke-dasharray: 19 25;
+}
+
+.thread-live {
+  transition: opacity 0.2s ease;
 }
 
 .needle {
@@ -90,11 +98,12 @@
   left: 0;
   width: 78px;
   height: auto;
-  margin: -8.5px 0 0 -11.6px;
+  margin: -4.9px 0 0 -6.8px;
   overflow: visible;
-  transform-origin: 11.6px 50%;
-  transform: translate(var(--needle-x, 0px), var(--needle-y, 0px)) rotate(var(--needle-tilt, -9deg));
-  filter: drop-shadow(0 1.5px 1px rgb(36 16 31 / 0.3));
+  transform-origin: 6.8px 50%;
+  transform: translate(var(--needle-x, 0px), var(--needle-y, 0px)) rotate(var(--needle-tilt, -7deg));
+  filter: drop-shadow(0 1.5px 1px rgb(36 16 31 / 0.28));
+  will-change: transform;
 }
 
 .needle-tail {
