@@ -52,32 +52,57 @@
 
 /* ---------- header: a thread sews across as the page is read ---------- */
 
+/* A row of holes runs along the header's lower edge. As the page is read, a
+   needle works along it in running stitch: over one gap, under the next. */
 .top {
-  border-bottom-color: rgb(122 20 102 / 0.16);
+  border-bottom: 0;
+  padding-bottom: 1.35rem;
 }
 
 .progress {
   position: absolute;
-  inset: auto 0 -3px 0;
-  height: 4px;
+  inset: auto 0 1px 0;
+  height: 20px;
   pointer-events: none;
+  background: radial-gradient(circle at 11px 50%, rgb(86 12 72 / 0.5) 1.7px, #0000 2.2px) 0 0 / 22px
+    100% repeat-x;
 }
 
 .progress-thread {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: calc(var(--scroll, 0) * (100% - 34px));
-  background: radial-gradient(circle, var(--plum) 1.6px, #0000 1.9px) 0 50% / 9px 4px repeat-x;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  clip-path: inset(-4px calc(100% - var(--needle-x, 0px)) -4px 0);
 }
 
-.progress-fly {
+.progress-thread line {
+  stroke: var(--plum);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 19 25;
+}
+
+.needle {
   position: absolute;
-  top: -12px;
-  left: calc(var(--scroll, 0) * (100% - 34px));
-  width: 36px;
-  color: var(--plum);
-  transform: rotate(58deg);
-  opacity: calc(var(--scroll, 0) * 60);
+  top: 50%;
+  left: 0;
+  width: 78px;
+  height: auto;
+  margin: -8.5px 0 0 -11.6px;
+  overflow: visible;
+  transform-origin: 11.6px 50%;
+  transform: translate(var(--needle-x, 0px), var(--needle-y, 0px)) rotate(var(--needle-tilt, -9deg));
+  filter: drop-shadow(0 1.5px 1px rgb(36 16 31 / 0.3));
+}
+
+.needle-tail {
+  stroke: var(--plum);
+}
+
+.needle-eye {
+  fill: var(--wall);
 }
 
 .top nav a {

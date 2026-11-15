@@ -31,13 +31,25 @@ export default function Motion() {
       cleanups.push(() => observer.disconnect());
     }
 
-    /* The thread under the header sews across as the page is read. */
+    /* The needle under the header sews a running stitch as the page is read.
+       Holes sit every 22px starting at 11px; the needle rides above the cloth
+       across one gap and dips below it across the next. */
+    const track = document.querySelector<HTMLElement>(".progress");
+    const PITCH = 22;
     let frame = 0;
     const measure = () => {
       frame = 0;
       const max = root.scrollHeight - window.innerHeight;
       const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       root.style.setProperty("--scroll", progress.toFixed(4));
+      if (!track) return;
+      const x = 11 + progress * Math.max(0, track.clientWidth - 100);
+      const phase = ((x - 11) / PITCH) * Math.PI;
+      const lift = still ? 0 : -Math.sin(phase) * 4.5;
+      const tilt = still ? -9 : -Math.cos(phase) * 15;
+      track.style.setProperty("--needle-x", `${x.toFixed(2)}px`);
+      track.style.setProperty("--needle-y", `${lift.toFixed(2)}px`);
+      track.style.setProperty("--needle-tilt", `${tilt.toFixed(2)}deg`);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(measure);

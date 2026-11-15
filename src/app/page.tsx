@@ -3,12 +3,12 @@ import Image from "next/image";
 import Gallery from "@/components/Gallery";
 import Motion from "@/components/Motion";
 import { heroPhoto, site } from "@/lib/site";
-import logo from "@/photos/logo.png";
-import abcd from "@/photos/abcd.jpg";
-import classroomDesks from "@/photos/classroom-desks.jpg";
-import convocation1 from "@/photos/convocation-1.jpg";
-import convocation3 from "@/photos/convocation-3.jpg";
-import convocationGroup from "@/photos/convocation-group.jpg";
+import logo from "@/photos/logo.webp";
+import abcd from "@/photos/abcd.webp";
+import classroomDesks from "@/photos/classroom-desks.webp";
+import convocation1 from "@/photos/convocation-1.webp";
+import convocation3 from "@/photos/convocation-3.webp";
+import convocationGroup from "@/photos/convocation-group.webp";
 
 function ButterflyShape() {
   return (
@@ -99,9 +99,41 @@ export default function Home() {
           WhatsApp us
         </a>
         <div className="progress" aria-hidden="true">
-          <span className="progress-thread" />
-          <svg className="progress-fly" viewBox="-50 -34 100 62" focusable="false">
-            <ButterflyShape />
+          <svg className="progress-thread" focusable="false">
+            <line x1="12.5" y1="50%" x2="100%" y2="50%" />
+          </svg>
+          <svg className="needle" viewBox="0 0 64 14" focusable="false">
+            <defs>
+              <linearGradient id="needle-steel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#ffffff" />
+                <stop offset="0.45" stopColor="#c9c9d3" />
+                <stop offset="1" stopColor="#6f6f7d" />
+              </linearGradient>
+            </defs>
+            {/* thread running from the last stitch up through the eye */}
+            <path
+              className="needle-tail"
+              d="M-7 7 C -3 7, 2 5.2, 9.5 7"
+              fill="none"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+            <path
+              d="M2 7 C 2 4.7, 5 4.1, 9 4.2 L 50 5.7 L 63.5 7 L 50 8.3 L 9 9.8 C 5 9.9, 2 9.3, 2 7 Z"
+              fill="url(#needle-steel)"
+              stroke="#4c4c59"
+              strokeWidth="0.5"
+              strokeLinejoin="round"
+            />
+            <path d="M8 5 L 50 6.3" stroke="#fff" strokeWidth="0.7" strokeLinecap="round" opacity="0.9" />
+            <ellipse className="needle-eye" cx="9.5" cy="7" rx="4" ry="1.25" stroke="#4c4c59" strokeWidth="0.5" />
+            <path
+              className="needle-tail"
+              d="M7.4 7 L 11.4 7"
+              fill="none"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
           </svg>
         </div>
       </header>

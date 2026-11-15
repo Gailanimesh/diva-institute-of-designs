@@ -1,24 +1,24 @@
 import type { StaticImageData } from "next/image";
 
-import classroomWide from "@/photos/classroom-wide.jpg";
-import classroomDesks from "@/photos/classroom-desks.jpg";
-import classroomTall from "@/photos/classroom-tall.jpg";
-import convocationGroup from "@/photos/convocation-group.jpg";
-import convocation1 from "@/photos/convocation-1.jpg";
-import convocation2 from "@/photos/convocation-2.jpg";
-import convocation3 from "@/photos/convocation-3.jpg";
-import convocation4 from "@/photos/convocation-4.jpg";
-import convocationTrio from "@/photos/convocation-trio.jpg";
-import batch2025 from "@/photos/batch-2025.jpg";
-import building from "@/photos/building.jpg";
-import studentsGroup from "@/photos/students-group.jpg";
-import sign from "@/photos/sign.jpg";
-import stairs from "@/photos/stairs.jpg";
-import christmas from "@/photos/christmas.jpg";
-import vishu from "@/photos/vishu.jpg";
-import vishuSelfie from "@/photos/vishu-selfie.jpg";
-import gift from "@/photos/gift.jpg";
-import selfieGroup from "@/photos/selfie-group.jpg";
+import classroomWide from "@/photos/classroom-wide.webp";
+import classroomDesks from "@/photos/classroom-desks.webp";
+import classroomTall from "@/photos/classroom-tall.webp";
+import convocationGroup from "@/photos/convocation-group.webp";
+import convocation1 from "@/photos/convocation-1.webp";
+import convocation2 from "@/photos/convocation-2.webp";
+import convocation3 from "@/photos/convocation-3.webp";
+import convocation4 from "@/photos/convocation-4.webp";
+import convocationTrio from "@/photos/convocation-trio.webp";
+import batch2025 from "@/photos/batch-2025.webp";
+import building from "@/photos/building.webp";
+import studentsGroup from "@/photos/students-group.webp";
+import sign from "@/photos/sign.webp";
+import stairs from "@/photos/stairs.webp";
+import christmas from "@/photos/christmas.webp";
+import vishu from "@/photos/vishu.webp";
+import vishuSelfie from "@/photos/vishu-selfie.webp";
+import gift from "@/photos/gift.webp";
+import selfieGroup from "@/photos/selfie-group.webp";
 
 /* Contact details. Change them here and the whole site follows. */
 export const site = {
