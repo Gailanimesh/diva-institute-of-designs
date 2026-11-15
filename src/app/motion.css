@@ -64,7 +64,7 @@
   inset: auto 0 1px 0;
   height: 20px;
   pointer-events: none;
-  background: radial-gradient(circle at 11px 50%, rgb(86 12 72 / 0.5) 1.7px, #0000 2.2px) 0 0 / 22px
+  background: radial-gradient(circle at 11px 50%, rgb(86 12 72 / 0.38) 1.3px, #0000 1.8px) 0 0 / 22px
     100% repeat-x;
 }
 
@@ -77,25 +77,71 @@
 }
 
 .thread-over,
-.thread-under {
+.thread-under,
+.thread-shadow,
+.thread-shine {
   fill: none;
-  stroke: var(--plum);
-  stroke-width: 2.4;
   stroke-linecap: round;
+}
+
+.thread-over,
+.thread-under {
+  stroke: url(#zari);
+  stroke-width: 2.6;
 }
 
 /* the lengths that run behind the cloth show through faintly */
 .thread-under {
-  opacity: 0.26;
+  opacity: 0.3;
+}
+
+/* the raised stitches cast a soft shadow on the cloth */
+.thread-shadow {
+  stroke: rgb(86 12 72 / 0.2);
+  stroke-width: 2.8;
+  filter: blur(0.6px);
+}
+
+/* a glint of light runs along the gold now and then */
+.thread-shine {
+  stroke: #fffdf2;
+  stroke-width: 1.1;
+  stroke-dasharray: 9 331;
+  stroke-dashoffset: 340;
+  opacity: 0.95;
+  animation: glint 4.2s linear infinite;
+}
+
+@keyframes glint {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .thread-tip {
-  fill: var(--plum);
+  fill: url(#zari-bead);
+  stroke: #7a5210;
+  stroke-width: 0.4;
+  transition: opacity 0.2s ease;
 }
 
 .thread-glow {
-  fill: var(--plum);
-  opacity: 0.16;
+  fill: #e2b548;
+  opacity: 0.28;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bead-glow 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes bead-glow {
+  from {
+    transform: scale(0.7);
+    opacity: 0.34;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0.12;
+  }
 }
 
 .top nav a {
@@ -393,8 +439,14 @@
   }
 
   .wing,
-  .btn:hover::after {
+  .btn:hover::after,
+  .thread-glow {
     animation: none;
+  }
+
+  .thread-shine {
+    animation: none;
+    opacity: 0;
   }
 
   .tile:hover img {

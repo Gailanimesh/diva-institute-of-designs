@@ -104,13 +104,36 @@ export default function Home() {
               <clipPath id="thread-drawn">
                 <rect className="thread-clip" x="0" y="-20" width="0" height="60" />
               </clipPath>
+              {/* zari: gold thread with the slanted sheen of twisted yarn */}
+              <linearGradient
+                id="zari"
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                y1="0"
+                x2="6"
+                y2="3.5"
+                spreadMethod="repeat"
+              >
+                <stop offset="0" stopColor="#7a5210" />
+                <stop offset="0.3" stopColor="#c4932a" />
+                <stop offset="0.5" stopColor="#f8e7a8" />
+                <stop offset="0.7" stopColor="#bd8a22" />
+                <stop offset="1" stopColor="#7a5210" />
+              </linearGradient>
+              <radialGradient id="zari-bead" cx="0.36" cy="0.3" r="0.8">
+                <stop offset="0" stopColor="#fff8d8" />
+                <stop offset="0.42" stopColor="#dcae42" />
+                <stop offset="1" stopColor="#7a5210" />
+              </radialGradient>
             </defs>
             <g clipPath="url(#thread-drawn)">
               <path className="thread-under" d="" />
+              <path className="thread-shadow" d="" transform="translate(0 1.6)" />
               <path className="thread-over" d="" />
+              <path className="thread-shine" d="" />
             </g>
-            <circle className="thread-glow" r="6" />
-            <circle className="thread-tip" r="2.6" />
+            <circle className="thread-glow" r="7" />
+            <circle className="thread-tip" r="3.1" />
           </svg>
         </div>
       </header>

@@ -42,7 +42,6 @@ export default function Motion() {
        how far it should reach; each frame it glides part of the way there,
        so the motion stays fluid even when the scroll arrives in jumps. */
     const track = document.querySelector<HTMLElement>(".progress");
-    const over = track?.querySelector<SVGPathElement>(".thread-over");
     const under = track?.querySelector<SVGPathElement>(".thread-under");
     const clip = track?.querySelector<SVGRectElement>(".thread-clip");
     const tip = track?.querySelector<SVGCircleElement>(".thread-tip");
@@ -68,7 +67,9 @@ export default function Motion() {
         if (i % 2 === 0) above += arc;
         else below += arc;
       }
-      over?.setAttribute("d", above);
+      track
+        .querySelectorAll(".thread-over, .thread-shadow, .thread-shine")
+        .forEach((path) => path.setAttribute("d", above));
       under?.setAttribute("d", below);
     };
 
