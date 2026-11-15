@@ -104,7 +104,7 @@ export default function Home() {
               <clipPath id="thread-drawn">
                 <rect className="thread-clip" x="0" y="-20" width="0" height="60" />
               </clipPath>
-              {/* silk thread in the leaf green of the classroom vine, with the slanted sheen of twisted yarn */}
+              {/* silk thread in the logo plum, with the slanted sheen of twisted yarn */}
               <linearGradient
                 id="silk"
                 gradientUnits="userSpaceOnUse"
@@ -114,16 +114,16 @@ export default function Home() {
                 y2="3.5"
                 spreadMethod="repeat"
               >
-                <stop offset="0" stopColor="#17482a" />
-                <stop offset="0.3" stopColor="#2a7038" />
-                <stop offset="0.5" stopColor="#b4e0aa" />
-                <stop offset="0.7" stopColor="#2f7d3e" />
-                <stop offset="1" stopColor="#17482a" />
+                <stop offset="0" stopColor="#3d0832" />
+                <stop offset="0.3" stopColor="#7a1466" />
+                <stop offset="0.5" stopColor="#eeb4e2" />
+                <stop offset="0.7" stopColor="#8b1a75" />
+                <stop offset="1" stopColor="#3d0832" />
               </linearGradient>
               <radialGradient id="silk-bead" cx="0.36" cy="0.3" r="0.8">
-                <stop offset="0" stopColor="#eefae8" />
-                <stop offset="0.42" stopColor="#3f9a50" />
-                <stop offset="1" stopColor="#17482a" />
+                <stop offset="0" stopColor="#fdeaf8" />
+                <stop offset="0.42" stopColor="#a52c8d" />
+                <stop offset="1" stopColor="#3d0832" />
               </radialGradient>
             </defs>
             <g clipPath="url(#thread-drawn)">

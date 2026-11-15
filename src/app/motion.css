@@ -120,13 +120,13 @@
 
 .thread-tip {
   fill: url(#silk-bead);
-  stroke: #17482a;
+  stroke: #3d0832;
   stroke-width: 0.4;
   transition: opacity 0.2s ease;
 }
 
 .thread-glow {
-  fill: #3f9a50;
+  fill: #a52c8d;
   opacity: 0.28;
   transform-box: fill-box;
   transform-origin: center;
