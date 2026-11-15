@@ -10,8 +10,8 @@ import { useEffect } from "react";
    at FIRST_HOLE; the needle travels a smooth wave through them. */
 const PITCH = 22;
 const FIRST_HOLE = 11;
-const WAVE = 5.5;
-const NEEDLE_ROOM = 92;
+const WAVE = 6.5;
+const NEEDLE_ROOM = 58;
 
 export default function Motion() {
   useEffect(() => {
@@ -58,10 +58,10 @@ export default function Motion() {
       /* Above the cloth across one gap, below it across the next. */
       const y = still ? 0 : -Math.sin(phase) * WAVE;
       /* The needle leans into its path: nose up as it climbs out of a hole,
-         nose down as it goes in. Softened, since the needle is far longer
-         than one stitch. */
+         nose down as it goes in. It is short enough to follow the
+         wave closely. */
       const slope = still ? -0.12 : -WAVE * (Math.PI / PITCH) * Math.cos(phase);
-      const angle = ((Math.atan(slope) * 180) / Math.PI) * 0.3;
+      const angle = ((Math.atan(slope) * 180) / Math.PI) * 0.8;
       track.style.setProperty("--needle-x", `${x.toFixed(2)}px`);
       track.style.setProperty("--needle-y", `${y.toFixed(2)}px`);
       track.style.setProperty("--needle-tilt", `${angle.toFixed(2)}deg`);
@@ -87,7 +87,7 @@ export default function Motion() {
         current = target;
         frame = 0;
       } else {
-        current += distance * 0.14;
+        current += distance * 0.1;
         frame = requestAnimationFrame(tick);
       }
       draw(current);
