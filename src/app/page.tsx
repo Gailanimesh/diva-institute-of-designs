@@ -92,7 +92,7 @@ export default function Home() {
             <p className="lede">
               DIVA is an institute on Vellikulangara Road where women of
               every age learn stitching, designing, embroidery, drawing and
-              craft. Come to the classroom, or join a class online.
+              craft, in the classroom, with a teacher beside them.
             </p>
             <div className="actions">
               <a className="btn" href="#courses">
@@ -186,8 +186,7 @@ export default function Home() {
                   <li>Mural on fabric</li>
                 </ul>
                 <p className="note">
-                  Holiday and free-time programmes for students. Online sessions
-                  too. WhatsApp “abcd” to {site.whatsapp.display} for details.
+                  Holiday and free-time programmes for students. WhatsApp “abcd” to {site.whatsapp.display} for details.
                 </p>
               </div>
             </article>
@@ -196,7 +195,7 @@ export default function Home() {
 
         <section className="ways">
           <div className="wrap ways-grid">
-            <h2>Two ways to attend</h2>
+            <h2>All classes are in person</h2>
             <div>
               <h3>In the classroom</h3>
               <p>
@@ -206,11 +205,11 @@ export default function Home() {
               </p>
             </div>
             <div>
-              <h3>Online</h3>
+              <h3>No online classes for now</h3>
               <p>
-                If you cannot travel to Kodakara, join online classes from home.
-                Message us and we will tell you which courses are running
-                online now.
+                Stitching needs a machine and tools in front of you, so we do
+                not teach online at present. If that changes, we will announce
+                it here and on our Facebook page.
               </p>
             </div>
           </div>

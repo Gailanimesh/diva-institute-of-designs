@@ -470,7 +470,7 @@ a {
   font-size: 0.98rem;
 }
 
-/* ---------- two ways to attend ---------- */
+/* ---------- how classes run ---------- */
 
 .ways {
   padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 6.5rem);

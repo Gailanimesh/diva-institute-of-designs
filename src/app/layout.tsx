@@ -23,7 +23,7 @@ const malayalam = Anek_Malayalam({
 export const metadata: Metadata = {
   title: "DIVA Institute of Designs, Kodakara | Stitching, designing and drawing classes",
   description:
-    "Stitching, fashion designing, embroidery, drawing and craft classes in Kodakara, Thrissur. Crash courses and regular batches, in person and online.",
+    "Stitching, fashion designing, embroidery, drawing and craft classes in Kodakara, Thrissur. Crash courses and regular batches, taught in the classroom.",
   openGraph: {
     title: "DIVA Institute of Designs, Kodakara",
     description:
